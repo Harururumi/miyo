@@ -1,12 +1,12 @@
 // 미요 공주 offline cache. Bump VERSION whenever any file changes.
-const VERSION = 'miyo-2026-12-17c';
+const VERSION = 'miyo-2026-12-17d';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/favicon-32.png'];
 const FONT_CACHE = 'miyo-fonts';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

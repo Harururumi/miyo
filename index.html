@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -660,6 +660,7 @@ html.land #home .xb{min-height:clamp(60px,calc(9*var(--vh)),96px)}
 html.land #spage:not([hidden]){min-height:calc(calc(100*var(--vh)) - 150px);align-content:center}
 html.land #spage>.scene{max-height:none;width:100%}
 html.land #game>.card{width:min(calc(38*var(--vw)),calc(calc(100*var(--vh)) - 170px),400px)}
+#home>#buildTag{position:absolute;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 6px);font:700 11px/1 "Andika",sans-serif;color:var(--soft);opacity:.6;pointer-events:none;z-index:2}
 </style>
 <script>
 (function(){
@@ -734,6 +735,7 @@ html.land #game>.card{width:min(calc(38*var(--vw)),calc(calc(100*var(--vh)) - 17
 </defs></svg>
 
 <main id="home" class="screen">
+  <div id="buildTag" aria-hidden="true">v12.17-d</div>
   <div id="spk"></div>
   <div class="top">
     <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button></div>
@@ -1802,6 +1804,15 @@ if(hot&&hot.ready)try{hot.ready(d=>{if(d&&d.v){S={...S,...d};renderHome()}})}cat
 <script>
 (function(){
   var top=true;try{top=window.top===window.self}catch(e){top=false}
+  if(location.protocol==='https:'){addEventListener('load',function(){
+    var mine=(document.querySelector('meta[name=miyo-build]')||{}).content||'';
+    fetch('./index.html?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var m=t.match(/name="miyo-build" content="([^"]+)"/);if(!m||m[1]===mine)return;
+      var k='miyo-reload-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(g){if(g)g.update()}).catch(function(){});
+      location.replace(location.pathname+'?b='+encodeURIComponent(m[1]));
+    }).catch(function(){});
+  })}
   if(top&&'serviceWorker' in navigator&&location.protocol==='https:'){
     addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})});
   }
