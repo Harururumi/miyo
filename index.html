@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay2">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -862,11 +862,12 @@ html.land .gscr .gem,html.land .gscr .tile,html.land .gscr .slot{--t:clamp(58px,
 })();
 </script>
 <style>
-/* clay picture overrides: transparent trimmed art, sized per slot */
+/* clay picture overrides: art fills the whole card, no white square */
 img.art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.pic{display:grid;place-items:center;width:100%;height:100%}
-.pic img.art{width:min(calc(54*var(--vw)),224px);height:min(calc(54*var(--vw)),224px);filter:drop-shadow(0 8px 10px rgba(110,60,150,.16))}
-html.land .pic img.art{width:min(calc(30*var(--vw)),calc(calc(100*var(--vh)) - 210px),300px);height:min(calc(30*var(--vw)),calc(calc(100*var(--vh)) - 210px),300px)}
+.card{background:radial-gradient(circle at 50% 42%,#ffffff 0 58%,#fff0f8 100%)}
+.pic{display:grid;place-items:center;width:100%;height:100%;padding:2%}
+.pic img.art,.pic svg.art{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(110,60,150,.16))}
+html.land .pic img.art,html.land .pic svg.art{width:100%;height:100%}
 .pickpic img.art,.pbtn img.art{width:96%;height:96%}
 .wchip i img.art{width:42px;height:42px}
 .sticker img.art,.pill .sticker img.art{width:1em;height:1em;display:inline-block;vertical-align:-.12em;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)}
