@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay10">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay11">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -962,7 +962,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
 </defs></svg>
 
 <main id="home" class="screen">
-  <div id="buildTag">버전 v12.17-clay10</div>
+  <div id="buildTag">버전 v12.17-clay11</div>
   <div id="spk"></div>
   <div class="top">
     <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button><button class="kidchip candy" id="kidChip" aria-label="공부할 아이 바꾸기"><i id="kidDot"></i><span id="kidLabel">아이 1</span></button></div>
@@ -1036,7 +1036,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <div class="row"><span>맞히면 따라 말하기</span><div class="seg" id="setAuto"><button data-v="1">켜기</button><button data-v="0">끄기</button></div></div>
     <div class="sync" id="syncBox"></div>
     <div class="row"><span>스티커와 보석 처음부터</span><button class="reset" id="reset">초기화</button></div>
-    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay10</b></div>
+    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay11</b></div>
 </div></div>
 
 <section id="game" class="screen" hidden>
@@ -1633,7 +1633,7 @@ async function syncAuth(make){const e=($('syE')||{}).value||'',pw=($('syP')||{})
   try{if(make)await SY.au.createUserWithEmailAndPassword(SY.auth,e.trim(),pw);else await SY.au.signInWithEmailAndPassword(SY.auth,e.trim(),pw)}
   catch(err){syMsg(SYERR[err.code]||'로그인하지 못했어요. 다시 해 주세요.',true)}SY.busy=false}
 function kidLocal(id){try{return JSON.parse(localStorage.getItem(kkey(id))||'null')}catch(e){return null}}
-async function syncPull(){if(!SY.user||!SY.db)return;const {doc,getDoc,setDoc,collection,getDocs}=SY.fs,uid=SY.user.uid,root=`families/${uid}`;
+async function syncPull(){if(!SY.user||!SY.db)return;const {doc,getDoc,setDoc,collection,getDocs}=SY.fs,uid=SY.user.uid,root=`families/${uid}/miyo/profiles`;
   try{const first=localStorage.getItem('miyo-synced')!==uid;
     const fam=await getDoc(doc(SY.db,root)),rp=fam.exists()?(fam.data().profiles||[]):[];
     if(first&&rp.length){PF.list=rp.map(x=>({...x}));if(!PF.list.some(k=>k.id===PF.cur))PF.cur=PF.list[0].id}
@@ -1650,8 +1650,8 @@ async function syncPull(){if(!SY.user||!SY.db)return;const {doc,getDoc,setDoc,co
     renderKid();syMsg('폰·패드 진도를 맞췄어요.')}
   catch(e){syMsg('진도를 맞추지 못했어요. 인터넷을 확인해 주세요.',true)}}
 function syncSoon(){if(!SY.user||!SY.db)return;clearTimeout(SY.t);SY.t=setTimeout(()=>{const {doc,setDoc}=SY.fs;
-  setDoc(doc(SY.db,`families/${SY.user.uid}/kids/${PF.cur}`),{s:JSON.stringify(S),t:S._t||Date.now()}).catch(()=>{})},2500)}
-function syncProfiles(){if(!SY.user||!SY.db)return;const {doc,setDoc}=SY.fs;setDoc(doc(SY.db,`families/${SY.user.uid}`),{profiles:PF.list,t:Date.now()}).catch(()=>{})}
+  setDoc(doc(SY.db,`families/${SY.user.uid}/miyo/profiles/kids/${PF.cur}`),{s:JSON.stringify(S),t:S._t||Date.now()}).catch(()=>{})},2500)}
+function syncProfiles(){if(!SY.user||!SY.db)return;const {doc,setDoc}=SY.fs;setDoc(doc(SY.db,`families/${SY.user.uid}/miyo/profiles`),{profiles:PF.list,t:Date.now()}).catch(()=>{})}
 $('syncBox').addEventListener('click',e=>{const id=e.target.id;
   if(id==='syIn')syncAuth(false);else if(id==='syUp')syncAuth(true);else if(id==='syNow'){syMsg('맞추는 중…');syncPull()}
   else if(id==='syOut'){SY.au.signOut(SY.auth);syMsg('로그아웃했어요. 진도는 이 기기에 남아 있어요.')}});
