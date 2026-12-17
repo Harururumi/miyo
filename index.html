@@ -523,7 +523,7 @@ html.narrow .gem,html.narrow .tile,html.narrow .slot{--t:clamp(60px,calc(21*var(
 html.narrow .crayons{gap:8px 10px}
 /* unfolded screen in landscape: use the width, keep everything on one screen */
 html.land .screen{max-width:1180px}
-html.land #game{display:grid;max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"bar bar" "card talk" "card word" "card slide" "card tray";column-gap:36px;row-gap:8px;align-content:start;align-items:center}
+html.land #game{display:grid;max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"bar bar" ". ." "card talk" "card word" "card slide" "card tray" ". .";grid-template-rows:auto 1fr auto auto auto auto 1fr;column-gap:36px;row-gap:8px;align-content:start;align-items:center}
 html.land #game>.bar{grid-area:bar}
 html.land #game>.talk{grid-area:talk}
 html.land #game>.card{grid-area:card;justify-self:center;width:min(calc(36*var(--vw)),calc(calc(100*var(--vh)) - 170px),340px);margin:10px 0 24px}
@@ -531,14 +531,14 @@ html.land #game>.word{grid-area:word}
 html.land #game>.slide{grid-area:slide;width:min(86%,460px);justify-self:center}
 html.land #game>.tray{grid-area:tray}
 html.land #game .gem,html.land #game .tile,html.land #game .slot{--t:clamp(64px,min(calc(9*var(--vw)),calc(14*var(--vh))),104px)}
-html.land #paint{display:grid;max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"bar bar" "canvas lhead" "canvas crayons" "canvas more" "canvas nav";column-gap:36px;row-gap:14px;align-content:start;align-items:center}
+html.land #paint{display:grid;max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"bar bar" ". ." "canvas lhead" "canvas crayons" "canvas more" "canvas nav" ". .";grid-template-rows:auto 1fr auto auto auto auto 1fr;column-gap:36px;row-gap:14px;align-content:start;align-items:center}
 html.land #paint>.bar{grid-area:bar}
 html.land #paint>.lhead{grid-area:lhead}
 html.land #paint>.canvas{grid-area:canvas;justify-self:center;width:min(calc(44*var(--vw)),calc(calc(100*var(--vh)) - 130px),480px)}
 html.land #paint>.crayons{grid-area:crayons;grid-template-columns:repeat(5,52px)}
 html.land #paint>.more{grid-area:more}
 html.land #paint>.nav{grid-area:nav}
-html.land #closet{display:grid;max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"head head" "stage tabs" "stage items" "stage buybar";column-gap:32px;row-gap:12px;align-content:start}
+html.land #closet{display:grid;max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"head head" ". ." "stage tabs" "stage items" "stage buybar" ". .";grid-template-rows:auto 1fr auto auto auto 1fr;column-gap:32px;row-gap:12px;align-content:start}
 html.land #closet>.head{grid-area:head}
 html.land #closet>.stage{grid-area:stage;height:min(calc(calc(100*var(--vh)) - 110px),520px);align-self:start}
 html.land #closet>.tabs{grid-area:tabs}
@@ -646,6 +646,20 @@ html.land .galg{grid-template-columns:repeat(6,minmax(0,1fr))}
 /* fit: the page is laid out on a design viewport, then zoomed to the real screen */
 html{zoom:var(--z,1)}
 html.land .hero .me{width:min(calc(34*var(--vw)),calc(52*var(--vh)),380px)}
+
+html.land #home{grid-template-rows:auto 1fr auto auto auto auto 1fr;align-items:center}
+html.land #home>.hero{grid-row:2/8;grid-column:1}
+html.land #home>.pick{grid-row:3;grid-column:2}
+html.land #home>.modes{grid-row:4;grid-column:2}
+html.land #home>.modes2{grid-row:5;grid-column:2}
+html.land #home>.extras{grid-row:6;grid-column:2}
+html.land #home .hero .me{width:min(calc(40*var(--vw)),calc(62*var(--vh)),470px)}
+html.land #home .modes .mode{min-height:clamp(132px,calc(19*var(--vh)),200px)}
+html.land #home .modes2 .mode{min-height:clamp(84px,calc(12*var(--vh)),128px)}
+html.land #home .xb{min-height:clamp(60px,calc(9*var(--vh)),96px)}
+html.land #spage:not([hidden]){min-height:calc(calc(100*var(--vh)) - 150px);align-content:center}
+html.land #spage>.scene{max-height:none;width:100%}
+html.land #game>.card{width:min(calc(38*var(--vw)),calc(calc(100*var(--vh)) - 170px),400px)}
 </style>
 <script>
 (function(){
@@ -653,7 +667,7 @@ html.land .hero .me{width:min(calc(34*var(--vw)),calc(52*var(--vh)),380px)}
   function fit(){
     var vv=window.visualViewport, w=vv?vv.width*(vv.scale||1):innerWidth, h=vv?vv.height*(vv.scale||1):innerHeight;
      h=h||innerHeight;
-    var land=w/h>=1.0, z=land?Math.min(w/900,h/620):Math.min(w/410,h/840);
+    var land=w/h>=1.0, z=land?Math.min(w/780,h/620):Math.min(w/410,h/840);
     z=Math.max(.55,Math.min(z,1.7));
     var dw=w/z, dh=h/z;
     R.style.setProperty('--z',z.toFixed(4));
