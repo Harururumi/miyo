@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay13">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay14">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -962,7 +962,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
 </defs></svg>
 
 <main id="home" class="screen">
-  <div id="buildTag">버전 v12.17-clay13</div>
+  <div id="buildTag">버전 v12.17-clay14</div>
   <div id="spk"></div>
   <div class="top">
     <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button><button class="kidchip candy" id="kidChip" aria-label="공부할 아이 바꾸기"><i id="kidDot"></i><span id="kidLabel">아이 1</span></button></div>
@@ -1036,7 +1036,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <div class="row"><span>맞히면 따라 말하기</span><div class="seg" id="setAuto"><button data-v="1">켜기</button><button data-v="0">끄기</button></div></div>
     <div class="sync" id="syncBox"></div>
     <div class="row"><span>스티커와 보석 처음부터</span><button class="reset" id="reset">초기화</button></div>
-    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay13</b></div>
+    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay14</b></div>
 </div></div>
 
 <section id="game" class="screen" hidden>
@@ -1591,7 +1591,8 @@ function applyTheme(){document.documentElement.dataset.theme=S.set&&S.set.dark?'
 $('setTheme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.set.dark=+b.dataset.v;save();applyTheme();renderHome()});
 $('setAuto').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.set.autov=+b.dataset.v;save();renderHome()});
 $('setSfx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.set.sfx=+b.dataset.v;save();renderHome();SFX.sparkle()});
-$('toParent').addEventListener('click',()=>{renderVstat();$('parent').hidden=false});
+$('toParent').addEventListener('click',()=>{renderVstat();$('parent').hidden=false;if(typeof syncInit==='function')syncInit()});
+addEventListener('online',()=>{if(typeof syncInit==='function')syncInit()});
 function renderVstat(){const rows=VS.split('').map(v=>{const o=S.vs[v]||{ok:0,miss:0},n=o.ok+o.miss;return {v,n,p:n?Math.round(o.ok/n*100):null}});
   const tried=rows.filter(r=>r.n>=3);const wk=tried.length?tried.reduce((a,b)=>a.p<=b.p?a:b):null;
   $('vstat').innerHTML='<h3>모음 기록</h3>'+rows.map(r=>`<div class="vrow"><b class="vg" style="--g:${V[r.v].g}">${r.v}</b><span class="vbar"><i style="width:${r.p||0}%;background:${V[r.v].g}"></i></span><span class="vn">${r.n?`${r.p}% (${r.n}번)`:'아직 없음'}</span></div>`).join('')
@@ -1611,7 +1612,7 @@ $('kidRen').addEventListener('click',()=>{const k=PF.list.find(x=>x.id===PF.cur)
 renderKid();
 
 // ---- 폰·패드 연결 (Firebase). FB_CFG is filled in when the family's Firebase project is ready. ----
-const FB_CFG=null;
+const FB_CFG={apiKey:"AIzaSyBwSA38mUi_ghKfj-rVBvz05ytQDeYUir8",authDomain:"haru-apps-de987.firebaseapp.com",projectId:"haru-apps-de987",storageBucket:"haru-apps-de987.firebasestorage.app",messagingSenderId:"521004468195",appId:"1:521004468195:web:7960a31c1d58da9bd702d6"};
 const SY={ready:false,user:null,msg:'',err:false,busy:false,t:null};
 function renderSync(){const b=$('syncBox');if(!b)return;
   if(!FB_CFG){b.innerHTML='<h3>폰·패드 연결</h3><p class="msg">연결 준비 중이에요. 준비되면 여기서 로그인할 수 있어요.</p>';return}
@@ -1622,13 +1623,13 @@ function renderSync(){const b=$('syncBox');if(!b)return;
   const mm=b.querySelector('.msg:last-child');if(SY.msg&&mm)mm.textContent=SY.msg}
 function syMsg(t,err){SY.msg=t;SY.err=!!err;renderSync()}
 const SYERR={'auth/invalid-email':'이메일 주소를 다시 확인해 주세요.','auth/missing-password':'비밀번호를 넣어 주세요.','auth/weak-password':'비밀번호는 6자 이상이어야 해요.','auth/email-already-in-use':'이미 있는 계정이에요. 로그인을 눌러 주세요.','auth/invalid-credential':'이메일이나 비밀번호가 맞지 않아요.','auth/wrong-password':'이메일이나 비밀번호가 맞지 않아요.','auth/user-not-found':'이 이메일로 만든 계정이 없어요.','auth/too-many-requests':'잠시 뒤에 다시 해 주세요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.'};
-async function syncInit(){if(!FB_CFG)return;const base='https://www.gstatic.com/firebasejs/10.12.2/';
+async function syncInit(){if(!FB_CFG||SY.ready||SY.loading)return;SY.loading=true;const base='https://www.gstatic.com/firebasejs/10.12.2/';
   try{const [app,au,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
-    const a=app.initializeApp(FB_CFG);SY.au=au;SY.fs=fs;SY.auth=au.getAuth(a);
+    const a=app.getApps().length?app.getApp():app.initializeApp(FB_CFG);SY.au=au;SY.fs=fs;SY.auth=au.getAuth(a);
     try{SY.db=fs.initializeFirestore(a,{experimentalAutoDetectLongPolling:true})}catch(e){SY.db=fs.getFirestore(a)}
-    SY.ready=true;renderSync();
+    SY.loading=false;SY.ready=true;renderSync();
     au.onAuthStateChanged(SY.auth,u=>{SY.user=u;SY.msg='';renderSync();if(u)syncPull()})}
-  catch(e){SY.ready=false;const b=$('syncBox');if(b)b.innerHTML='<h3>폰·패드 연결</h3><p class="msg err">연결을 불러오지 못했어요. 인터넷을 확인하고 앱을 다시 열어 주세요.</p>'}}
+  catch(e){SY.loading=false;SY.ready=false;const b=$('syncBox');if(b)b.innerHTML='<h3>폰·패드 연결</h3><p class="msg err">연결을 불러오지 못했어요. 인터넷을 확인하고 앱을 다시 열어 주세요.</p>'}}
 async function syncAuth(make){const e=($('syE')||{}).value||'',pw=($('syP')||{}).value||'';if(SY.busy)return;SY.busy=true;syMsg(make?'계정을 만드는 중…':'로그인 중…');
   try{if(make)await SY.au.createUserWithEmailAndPassword(SY.auth,e.trim(),pw);else await SY.au.signInWithEmailAndPassword(SY.auth,e.trim(),pw)}
   catch(err){syMsg(SYERR[err.code]||'로그인하지 못했어요. 다시 해 주세요.',true)}SY.busy=false}
