@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.17-d">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -661,6 +661,57 @@ html.land #spage:not([hidden]){min-height:calc(calc(100*var(--vh)) - 150px);alig
 html.land #spage>.scene{max-height:none;width:100%}
 html.land #game>.card{width:min(calc(38*var(--vw)),calc(calc(100*var(--vh)) - 170px),400px)}
 #home>#buildTag{position:absolute;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 6px);font:700 11px/1 "Andika",sans-serif;color:var(--soft);opacity:.6;pointer-events:none;z-index:2}
+/* v12.17-e: full-bleed, no empty bands */
+html.land .screen{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+html.land #home{height:calc(100*var(--vh));min-height:0;max-width:none;grid-template-rows:auto auto minmax(0,1.9fr) minmax(0,1.25fr) minmax(0,1fr);align-content:stretch;align-items:stretch;row-gap:clamp(10px,calc(1.8*var(--vh)),18px);column-gap:clamp(18px,calc(3*var(--vw)),40px)}
+html.land #home>.hero{grid-row:2/6;grid-column:1;align-self:stretch;margin:0}
+html.land #home>.pick{grid-row:2;grid-column:2;max-width:none}
+html.land #home>.modes{grid-row:3;grid-column:2}
+html.land #home>.modes2{grid-row:4;grid-column:2}
+html.land #home>.extras{grid-row:5;grid-column:2}
+html.land #home .modes,html.land #home .modes2,html.land #home .extras{grid-template-rows:minmax(0,1fr);height:100%}
+html.land #home .modes .mode,html.land #home .modes2 .mode,html.land #home .xb{min-height:0;height:100%}
+html.land #home .chip .gem{--t:min(calc(7.4*var(--vw)),calc(10.5*var(--vh)),92px)}
+html.land #home .hero .me{width:auto;aspect-ratio:300/330;height:min(calc(calc(100*var(--vh)) - 96px),calc(calc(calc(50*var(--vw)) - 30px)*1.1));max-width:100%}
+html.land #home .hero::before{width:min(calc(48*var(--vw)),calc(84*var(--vh)))}
+html.land #home .mode svg{width:clamp(40px,calc(7*var(--vh)),64px);height:clamp(40px,calc(7*var(--vh)),64px)}
+html.land #home .mode .en{font-size:clamp(19px,calc(3.6*var(--vh)),30px)}
+html.port #home{height:calc(100*var(--vh));min-height:0;grid-template-rows:auto minmax(0,1fr) auto minmax(124px,.55fr) minmax(80px,.36fr) minmax(58px,.26fr);align-content:stretch;align-items:stretch;row-gap:12px}
+html.port #home>.hero{align-self:stretch;margin:0;min-height:0}
+html.port #home .hero .me{width:auto;aspect-ratio:300/330;height:100%;max-height:100%;max-width:100%}
+html #home .hero .me>svg{width:100%;height:100%;display:block}
+html.port #home .hero::before{width:min(calc(86*var(--vw)),calc(40*var(--vh)))}
+html.port #home .modes,html.port #home .modes2,html.port #home .extras{grid-template-rows:minmax(0,1fr)}
+html.port #home .modes .mode,html.port #home .modes2 .mode,html.port #home .xb{min-height:0;height:100%}
+html.port #home>.pick{max-width:none}
+html.port #home .chip .gem{--t:min(calc(13*var(--vw)),68px)}
+html.land #game{min-height:calc(100*var(--vh));max-width:none;grid-template-areas:"bar bar" "card ." "card talk" "card word" "card slide" "card tray" "card .";align-content:stretch}
+html.land #game>.card{width:min(calc(calc(50*var(--vw)) - 40px),calc(calc(100*var(--vh)) - 110px));margin:0;align-self:center}
+html.land #game .gem,html.land #game .tile,html.land #game .slot{--t:clamp(64px,min(calc(10*var(--vw)),calc(15*var(--vh))),124px)}
+html.land #game>.slide{width:100%;max-width:none}
+html.land #paint{min-height:calc(100*var(--vh));max-width:none;grid-template-areas:"bar bar" "canvas ." "canvas lhead" "canvas crayons" "canvas more" "canvas nav" "canvas .";align-content:stretch}
+html.land #paint>.canvas{width:min(calc(calc(52*var(--vw)) - 30px),calc(calc(100*var(--vh)) - 100px));margin:0;align-self:center}
+html.land #closet{min-height:calc(100*var(--vh));max-width:none;grid-template-areas:"head head" "stage ." "stage tabs" "stage items" "stage buybar" "stage .";align-content:stretch}
+html.land #closet>.stage{height:calc(calc(100*var(--vh)) - 100px);align-self:stretch}
+html.land #story{max-width:none}
+html.land #spage:not([hidden]){min-height:calc(calc(100*var(--vh)) - 96px)}
+html.land #spage>.scene{align-self:stretch;max-height:calc(calc(100*var(--vh)) - 96px)}
+html.land #abc,html.land #book,html.land #games,html.land #play,html.land #gal{max-width:none}
+html.land .gcard{min-height:calc(calc(100*var(--vh)) - 150px)}
+html.land .letters>button{--t:min(calc(9.6*var(--vw)),calc(13*var(--vh)),104px)}
+html.land #game>.card{max-width:100%}
+html.land #game{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:28px}
+html.land #paint>.canvas{max-width:100%}
+html.land #abc:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr);height:calc(100*var(--vh));gap:10px}
+html.land #abc .letters{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-items:center;gap:8px}
+html.land #abc .letters>button{--t:min(calc(11.6*var(--vw)),calc(calc(calc(100*var(--vh)) - 120px)/4.4),150px)}
+html.land #spage:not([hidden]){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"scene scene scene" "prev sent next";grid-template-rows:minmax(0,1fr) auto;row-gap:12px;align-items:center;height:calc(calc(100*var(--vh)) - 96px);min-height:0}
+html.land #spage>.scene{grid-area:scene;height:100%;max-height:none;width:auto;aspect-ratio:auto;display:grid;place-items:center}
+html.land #spage>.scene>svg{height:100%;width:auto;max-width:100%}
+html.land #spage>.snav{display:contents}
+html.land #spage>.snav>button:first-child{grid-area:prev;justify-self:start}
+html.land #spage>.snav>button:last-child{grid-area:next;justify-self:end}
+html.land #spage>.sent{grid-area:sent}
 </style>
 <script>
 (function(){
@@ -735,7 +786,7 @@ html.land #game>.card{width:min(calc(38*var(--vw)),calc(calc(100*var(--vh)) - 17
 </defs></svg>
 
 <main id="home" class="screen">
-  <div id="buildTag" aria-hidden="true">v12.17-d</div>
+  <div id="buildTag" aria-hidden="true">v12.17-e</div>
   <div id="spk"></div>
   <div class="top">
     <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button></div>
