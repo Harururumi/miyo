@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay5">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -938,7 +938,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
 </defs></svg>
 
 <main id="home" class="screen">
-  <div id="buildTag">버전 v12.17-clay5</div>
+  <div id="buildTag">버전 v12.17-clay6</div>
   <div id="spk"></div>
   <div class="top">
     <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button></div>
@@ -981,7 +981,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <h2>부모님 안내와 설정 <button class="x" id="closeParent" aria-label="닫기">✕</button></h2>
     <ul>
       <li>하루에 5~10분, 한 판(5문제)이면 충분해요. a 보석부터 <b>Listen → Read → Spell</b> 순서로 해보세요.</li>
-      <li>Listen은 가운데 모음 보석 고르기, Read는 글자를 하나씩 눌러 소리를 이은 뒤 그림 고르기예요. Spell은 소리마다 발바닥을 하나씩 눌러 보고(c, a, t 세 소리), 아래에 보이는 글자 타일을 칸에 채워요.</li>
+      <li>Listen은 가운데 모음 보석 고르기, Read는 글자를 하나씩 눌러 소리를 이은 뒤 그림 고르기예요. Spell은 먼저 소리마다 발바닥을 하나씩 눌러 칸에 넣고(c, a, t 세 소리), 그 칸에 글자 타일을 채워요.</li>
       <li><b>Which?</b>는 pan과 pen처럼 모음만 다른 그림 중에서 들은 단어를 고르는 놀이예요. 틀리면 고른 단어와 정답을 이어서 들려줘서 두 소리를 비교하게 해요.</li>
       <li><b>Story</b>는 배운 단어로만 쓴 짧은 그림책이에요. 단어를 누르면 소리를 하나씩 이어 읽어 줘요. 하트가 붙은 단어(a, the, is, has, no)는 소리대로 읽히지 않아 통째로 외우는 단어예요. 아이가 먼저 읽어 보게 하고, 노란 스피커는 마지막에 눌러 주세요.</li>
       <li>한 번 누르면 그 글자 소리만 나요. 맞히면 미요가 만세를 하고, 초록 화살표를 눌러야 다음 문제로 넘어가요. 단어를 다시 듣고 싶으면 노란 스피커를 눌러요.</li>
@@ -1003,7 +1003,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <div class="row"><span>화면</span><div class="seg" id="setTheme"><button data-v="0">밝게</button><button data-v="1">어둡게</button></div></div>
     <div class="row"><span>효과음</span><div class="seg" id="setSfx"><button data-v="1">켜기</button><button data-v="0">끄기</button></div></div>
     <div class="row"><span>스티커와 보석 처음부터</span><button class="reset" id="reset">초기화</button></div>
-    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay5</b></div>
+    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay6</b></div>
 </div></div>
 
 <section id="game" class="screen" hidden>
@@ -1612,19 +1612,18 @@ function q(first){
     say([...intro,w,{wait:400},w]);
   }else{
     $('word').innerHTML=w.split('').map((ch,k)=>`<span class="slot box${isV(ch)?' v':''}" data-k="${k}"></span>`).join('');
-    $('tray').innerHTML=`<div class="pawrow">${[0,1,2].map(k=>`<button class="tok" data-tok="${k}" aria-label="소리 ${k+1}">${PAW}</button>`).join('')}</div><div class="tilerow"></div>`;
-    spellTiles();$('ask').textContent='Tap a paw, then spell!';
+    $('tray').innerHTML=[0,1,2].map(k=>`<button class="tok" data-tok="${k}" aria-label="소리 ${k+1}">${PAW}</button>`).join('');
     say([...intro,w,{wait:300},{t:w,r:.5}]);
   }
 }
 const PAW='<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="26" rx="9" ry="7.5"/><circle cx="9.5" cy="16" r="4"/><circle cx="16" cy="10" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="30.5" cy="16" r="4"/></svg>';
 function spellTiles(){if(!R||R.mode!=='spell'||R.tiles)return;R.tiles=1;R.lock=false;const w=R.w;
-  [...$('word').children].forEach(x=>{if(x.querySelector('.pawdot')){x.innerHTML='';x.classList.remove('heard')}});
+  [...$('word').children].forEach(x=>{x.innerHTML='';x.classList.remove('heard')});
   $('ask').textContent='Spell the word!';
   const cons='bdfghjklmnprstvz'.split('').filter(x=>!w.includes(x));
   const extra=[cons[rnd(cons.length)],VS.split('').filter(x=>x!==w[1])[rnd(4)]];
   if(S.set.choices===3||R.v==='mix'){const c2=cons.filter(x=>x!==extra[0]);extra.push(c2[rnd(c2.length)])}
-  ($('tray').querySelector('.tilerow')||$('tray')).innerHTML=shuffle([...w.split(''),...extra]).map((ch,k)=>tileHTML(ch,`data-ch="${ch}" data-id="${k}" aria-label="${ch}"`)).join('')}
+  $('tray').innerHTML=shuffle([...w.split(''),...extra]).map((ch,k)=>tileHTML(ch,`data-ch="${ch}" data-id="${k}" aria-label="${ch}"`)).join('')}
 function spellReady(){if(!R||R.mode!=='spell')return;
   [...$('word').children].forEach(x=>{if(x.querySelector('.pawdot')){x.innerHTML='';x.classList.remove('heard')}});
   $('ask').textContent='Spell the word!';R.lock=false}
@@ -1649,10 +1648,10 @@ function nextQ(){if(!R)return;stopTalk();R.i++;if(R.i>=R.items.length)win();else
 
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!R)return;
   if(b.id==='nextQ'){nextQ();return}
-  if(R.mode==='spell'&&b.dataset.tok!=null){if(R.seg>=3||R.step>=3)return;const k=R.seg++;const me=R,qi=R.i;
-    const box=$('word').children[k];if(!box.querySelector('.tile,.gem')){box.innerHTML=`<i class="pawdot">${PAW}</i>`;box.classList.add('heard')}b.classList.add('gone');SFX.pop();
+  if(R.mode==='spell'&&b.dataset.tok!=null){if(R.seg>=3||R.tiles)return;const k=R.seg++;const me=R,qi=R.i;
+    const box=$('word').children[k];box.innerHTML=`<i class="pawdot">${PAW}</i>`;box.classList.add('heard');b.classList.add('gone');SFX.pop();
     if(R.seg<3)say([snd(R.w[k])]);
-    else{R.lock=true;say([snd(R.w[2]),{wait:300},{c:R.w[0],gap:70},{c:R.w[1],gap:70},{c:R.w[2],gap:220},R.w]);setTimeout(()=>{if(R===me&&R.i===qi)spellReady()},2300)}
+    else{R.lock=true;say([snd(R.w[2]),{wait:300},{c:R.w[0],gap:70},{c:R.w[1],gap:70},{c:R.w[2],gap:220},R.w]);setTimeout(()=>{if(R===me&&R.i===qi)spellTiles()},2300)}
     return}
   if(R.lock)return;
   if(R.mode==='hear'){const ch=b.dataset.ch;
