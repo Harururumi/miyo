@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay9">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay10">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -97,6 +97,20 @@ html.land .hero .me{width:min(calc(40*var(--vw)),420px)}
 .seg{display:flex;background:var(--panel2);border-radius:16px;padding:3px}
 .seg button{padding:8px 14px;border-radius:13px;min-height:44px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--pink);color:#fff}
+.kidchip{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 6px;min-height:44px;border-radius:22px;background:var(--panel);box-shadow:var(--sh);color:var(--ink);font-weight:700;font-size:15px;max-width:9.5em}
+.kidchip i{width:30px;height:30px;border-radius:50%;flex:none;background:var(--kc,#b98cff);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.45)}
+.kidchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:8px 0 12px}
+.kids button{display:grid;justify-items:center;gap:6px;padding:12px 8px;border-radius:22px;background:var(--panel2);font-weight:700;font-size:17px;color:var(--ink);border:3px solid transparent}
+.kids button[aria-pressed=true]{border-color:var(--pink);background:#fff0f8}
+.kids button i{width:54px;height:54px;border-radius:50%;background:var(--kc);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.45)}
+.kidadd input,.sync input{flex:1 1 160px;min-height:46px;border-radius:14px;border:2px solid var(--line,#f3d3e6);padding:0 12px;font-size:16px;background:#fff;color:#3a1450}
+.kbtn{min-height:46px;padding:0 16px;border-radius:14px;background:linear-gradient(180deg,#ff7fb0,#e8457f);color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.kbtn.ghost{background:var(--panel2);color:var(--ink)}
+.fine{font-size:14px;color:var(--soft);margin:6px 0 0}
+.sync{margin:14px 0;padding:14px;border-radius:20px;background:var(--panel2)}
+.sync h3{margin:0 0 6px;font-size:18px}.sync .row{margin:8px 0}
+.sync .msg{font-size:14px;color:var(--soft);margin:4px 0 0}.sync .msg.err{color:#d6246e}
 .reset{border:2px dashed var(--soft);border-radius:14px;padding:8px 14px;min-height:44px;color:var(--soft)}
 .reset.arm{background:#ff4f7b;color:#fff;border-color:#ff4f7b}
 
@@ -948,10 +962,10 @@ html.land .pawrow,html.land .tilerow{gap:9px}
 </defs></svg>
 
 <main id="home" class="screen">
-  <div id="buildTag">버전 v12.17-clay9</div>
+  <div id="buildTag">버전 v12.17-clay10</div>
   <div id="spk"></div>
   <div class="top">
-    <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button></div>
+    <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button><button class="kidchip candy" id="kidChip" aria-label="공부할 아이 바꾸기"><i id="kidDot"></i><span id="kidLabel">아이 1</span></button></div>
     <button class="gear" id="toParent" aria-label="부모님 안내와 설정"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="16" r="4.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg></button>
   </div>
   <div class="hero" id="hero"></div>
@@ -987,6 +1001,13 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <button class="xb x3" id="toCloset" aria-label="미요 옷장"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="#4b2366" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:2"><path d="M9 3h6l-1 4 3 3-2 1 4 10H5l4-10-2-1 3-3z"/></svg></span><span class="en">Dress</span></button>
   </div>
 </main>
+<div class="sheet" id="kidSheet" hidden><div>
+    <h2>누가 공부할까요? <button class="x" id="closeKid" aria-label="닫기">✕</button></h2>
+    <div class="kids" id="kidList"></div>
+    <div class="row kidadd"><input id="kidNew" maxlength="12" placeholder="아이 이름" autocomplete="off"><button class="kbtn" id="kidAdd">아이 추가</button></div>
+    <div class="row kidadd"><input id="kidRename" maxlength="12" placeholder="지금 아이 이름" autocomplete="off"><button class="kbtn ghost" id="kidRen">이름 바꾸기</button></div>
+    <p class="fine">아이마다 별, 스티커, 보석, 옷장이 따로 쌓여요.</p>
+</div></div>
 <div class="sheet" id="parent" hidden><div>
     <h2>부모님 안내와 설정 <button class="x" id="closeParent" aria-label="닫기">✕</button></h2>
     <ul>
@@ -1005,7 +1026,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
       <li><b>Today</b>(미요 옆 노란 버튼)는 하루 5분 수업이에요. Listen 3문제 → Family(끝소리 같은 단어) → Read 3문제 → Trace(손가락 따라쓰기) 순서로 이어지고, 끝나면 리본을 받아요.</li>
       <li><b>Family</b>는 -at, -an처럼 끝소리가 같은 단어를 첫 글자만 바꿔 만들어 보고, 마지막에 글자만 보고 들은 단어를 골라요. <b>Trace</b>는 분홍 글자를 손가락으로 따라 쓰는 놀이로, 세 글자를 다 쓰면 단어가 완성돼요.</li>
       <li>정답을 맞히면 미요가 "Your turn!" 하고 바로 녹음이 시작돼요. 하루가 말을 멈추면 녹음이 끝나고, 하루 목소리 → 미요 소리 순서로 들려준 뒤 <b>Perfect / Excellent / Good</b> 점수가 나와요. 소리가 거의 안 들리면 "Try again!"으로 한 번 더 녹음해요. 폰이 음성 인식을 지원하면 단어가 맞았는지까지 보고, 안 되면 목소리 크기와 길이로만 점수를 줘요. 설정 &gt; 맞히면 따라 말하기에서 끌 수 있어요. 녹음은 저장하거나 보내지 않고 앱을 닫으면 사라지지만, 아이폰 음성 인식은 Apple 받아쓰기를 써서 소리가 Apple로 갈 수 있어요.</li>
-      <li>소리가 안 나면 볼륨과 무음 스위치를 확인해 주세요. 진도는 이 기기의 이 브라우저에만 저장돼요.</li>
+      <li>소리가 안 나면 볼륨과 무음 스위치를 확인해 주세요. 진도는 기기에 저장되고, 아래 <b>폰·패드 연결</b>에서 같은 이메일로 로그인하면 폰과 패드의 진도가 이어져요. 홈 위의 이름 버튼에서 아이를 바꾸거나 추가할 수 있어요.</li>
     </ul>
     <div class="vstat" id="vstat"></div>
     <div class="row"><span>보석 고르기 보기 수</span><div class="seg" id="setChoices"><button data-v="2">2개</button><button data-v="3">3개</button></div></div>
@@ -1013,8 +1034,9 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <div class="row"><span>화면</span><div class="seg" id="setTheme"><button data-v="0">밝게</button><button data-v="1">어둡게</button></div></div>
     <div class="row"><span>효과음</span><div class="seg" id="setSfx"><button data-v="1">켜기</button><button data-v="0">끄기</button></div></div>
     <div class="row"><span>맞히면 따라 말하기</span><div class="seg" id="setAuto"><button data-v="1">켜기</button><button data-v="0">끄기</button></div></div>
+    <div class="sync" id="syncBox"></div>
     <div class="row"><span>스티커와 보석 처음부터</span><button class="reset" id="reset">초기화</button></div>
-    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay9</b></div>
+    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay10</b></div>
 </div></div>
 
 <section id="game" class="screen" hidden>
@@ -1398,11 +1420,17 @@ const PRAISE=['Yes!','Purr-fect!','Great job!','You got it!','Meow-velous!','Won
 const VS='aeiou';
 const KEY='miyo-phonics-v1';
 const dflt=()=>({v:'a',rounds:{a:0,e:0,i:0,o:0,u:0,mix:0},jewels:[],stickers:[],paint:{},abc:[],stars:5,own:[],look:{dress:'pink',bow:'none',hand:'none',back:'none',fur:'lilac'},set:{choices:2,rate:0.62,sfx:1},vs:{},books:{}});
+const PKEY='miyo-profiles',KC=['#b98cff','#ff8fc2','#5fcfa8','#ffb648','#6fb6ff'];
+let PF={cur:'p1',list:[{id:'p1',name:'',c:0}]};
+try{const o=JSON.parse(localStorage.getItem(PKEY)||'null');if(o&&o.list&&o.list.length){PF=o;if(!PF.list.some(k=>k.id===PF.cur))PF.cur=PF.list[0].id}}catch(e){}
+const kkey=id=>id==='p1'?KEY:KEY+':'+id;
+const savePF=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PF))}catch(e){}};
+const kidName=k=>(k&&k.name)||('아이 '+(PF.list.indexOf(k)+1));
 let S=dflt();
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S={...S,...o,rounds:{...S.rounds,...(o.rounds||{})},set:{...S.set,...(o.set||{})},look:{...S.look,...(o.look||{})}};if(o.stars==null)S.stars=5+(o.stickers||[]).length*2}}catch(e){}
+try{const raw=localStorage.getItem(kkey(PF.cur));if(raw){const o=JSON.parse(raw);S={...S,...o,rounds:{...S.rounds,...(o.rounds||{})},set:{...S.set,...(o.set||{})},look:{...S.look,...(o.look||{})}};if(o.stars==null)S.stars=5+(o.stickers||[]).length*2}}catch(e){}
 S.vs=S.vs||{};S.books=S.books||{};if(S.set.rate===0.75)S.set.rate=0.62;else if(S.set.rate===0.95)S.set.rate=0.8;
 document.documentElement.dataset.theme=S.set&&S.set.dark?'dark':'light';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S._t=Date.now();try{localStorage.setItem(kkey(PF.cur),JSON.stringify(S))}catch(e){}if(typeof syncSoon==='function')syncSoon()};
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)try{hot.snapshot(()=>S)}catch(e){}
 if(hot&&hot.data&&hot.data.v)S={...S,...hot.data};
@@ -1569,6 +1597,66 @@ function renderVstat(){const rows=VS.split('').map(v=>{const o=S.vs[v]||{ok:0,mi
   $('vstat').innerHTML='<h3>모음 기록</h3>'+rows.map(r=>`<div class="vrow"><b class="vg" style="--g:${V[r.v].g}">${r.v}</b><span class="vbar"><i style="width:${r.p||0}%;background:${V[r.v].g}"></i></span><span class="vn">${r.n?`${r.p}% (${r.n}번)`:'아직 없음'}</span></div>`).join('')
    +`<p class="vtip">${wk&&wk.p<80?`가장 헷갈리는 소리는 <b>${wk.v}</b>예요. Mix 판과 Which?에서 이 소리가 더 자주 나와요.`:'문제마다 첫 번째 답만 기록해요. 3번 이상 풀어 본 소리부터 비교해요.'}</p>`+`<p class="vtip">오늘의 수업: ${(S.days||[]).length?`${S.days.length}일 끝냄 (마지막 ${S.days[S.days.length-1].slice(5).replace('-','/')})`:'아직 없음'}</p>`}
 $('closeParent').addEventListener('click',()=>{$('parent').hidden=true});
+function renderKid(){const k=PF.list.find(x=>x.id===PF.cur)||PF.list[0];$('kidLabel').textContent=kidName(k);$('kidChip').style.setProperty('--kc',KC[k.c%KC.length]);
+  $('kidList').innerHTML=PF.list.map(x=>`<button data-kid="${x.id}" aria-pressed="${x.id===PF.cur}" style="--kc:${KC[x.c%KC.length]}"><i></i><span></span></button>`).join('');
+  [...$('kidList').children].forEach((b,i)=>b.querySelector('span').textContent=kidName(PF.list[i]));$('kidRename').value=k.name||''}
+function switchKid(id){if(id===PF.cur){$('kidSheet').hidden=true;return}save();PF.cur=id;savePF();location.reload()}
+$('kidChip').addEventListener('click',()=>{renderKid();$('kidSheet').hidden=false});
+$('closeKid').addEventListener('click',()=>{$('kidSheet').hidden=true});
+$('kidSheet').addEventListener('click',e=>{if(e.target===$('kidSheet')){$('kidSheet').hidden=true;return}const b=e.target.closest('[data-kid]');if(b)switchKid(b.dataset.kid)});
+$('kidAdd').addEventListener('click',()=>{const n=$('kidNew').value.trim().slice(0,12);if(!n){$('kidNew').focus();return}
+  if(PF.list.length>=6){toast('아이는 6명까지 만들 수 있어요.');return}
+  const id='k'+Date.now().toString(36);PF.list.push({id,name:n,c:PF.list.length%KC.length,nt:Date.now()});savePF();syncProfiles();switchKid(id)});
+$('kidRen').addEventListener('click',()=>{const k=PF.list.find(x=>x.id===PF.cur);k.name=$('kidRename').value.trim().slice(0,12);k.nt=Date.now();savePF();syncProfiles();renderKid();toast('이름을 바꿨어요.')});
+renderKid();
+
+// ---- 폰·패드 연결 (Firebase). FB_CFG is filled in when the family's Firebase project is ready. ----
+const FB_CFG=null;
+const SY={ready:false,user:null,msg:'',err:false,busy:false,t:null};
+function renderSync(){const b=$('syncBox');if(!b)return;
+  if(!FB_CFG){b.innerHTML='<h3>폰·패드 연결</h3><p class="msg">연결 준비 중이에요. 준비되면 여기서 로그인할 수 있어요.</p>';return}
+  if(!SY.ready){b.innerHTML='<h3>폰·패드 연결</h3><p class="msg">불러오는 중…</p>';return}
+  const m=SY.msg?`<p class="msg${SY.err?' err':''}"></p>`:'';
+  if(SY.user){b.innerHTML=`<h3>폰·패드 연결</h3><p class="msg">연결됨: <b id="syEm"></b></p><div class="row"><button class="kbtn" id="syNow">지금 맞추기</button><button class="kbtn ghost" id="syOut">로그아웃</button></div>${m}`;$('syEm').textContent=SY.user.email||''}
+  else b.innerHTML=`<h3>폰·패드 연결</h3><p class="msg">폰과 패드에서 같은 이메일로 로그인하면 진도가 이어져요.</p><div class="row"><input id="syE" type="email" autocomplete="username" placeholder="이메일"></div><div class="row"><input id="syP" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)"></div><div class="row"><button class="kbtn" id="syIn">로그인</button><button class="kbtn ghost" id="syUp">처음이면 계정 만들기</button></div>${m}`;
+  const mm=b.querySelector('.msg:last-child');if(SY.msg&&mm)mm.textContent=SY.msg}
+function syMsg(t,err){SY.msg=t;SY.err=!!err;renderSync()}
+const SYERR={'auth/invalid-email':'이메일 주소를 다시 확인해 주세요.','auth/missing-password':'비밀번호를 넣어 주세요.','auth/weak-password':'비밀번호는 6자 이상이어야 해요.','auth/email-already-in-use':'이미 있는 계정이에요. 로그인을 눌러 주세요.','auth/invalid-credential':'이메일이나 비밀번호가 맞지 않아요.','auth/wrong-password':'이메일이나 비밀번호가 맞지 않아요.','auth/user-not-found':'이 이메일로 만든 계정이 없어요.','auth/too-many-requests':'잠시 뒤에 다시 해 주세요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.'};
+async function syncInit(){if(!FB_CFG)return;const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  try{const [app,au,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+    const a=app.initializeApp(FB_CFG);SY.au=au;SY.fs=fs;SY.auth=au.getAuth(a);
+    try{SY.db=fs.initializeFirestore(a,{experimentalAutoDetectLongPolling:true})}catch(e){SY.db=fs.getFirestore(a)}
+    SY.ready=true;renderSync();
+    au.onAuthStateChanged(SY.auth,u=>{SY.user=u;SY.msg='';renderSync();if(u)syncPull()})}
+  catch(e){SY.ready=false;const b=$('syncBox');if(b)b.innerHTML='<h3>폰·패드 연결</h3><p class="msg err">연결을 불러오지 못했어요. 인터넷을 확인하고 앱을 다시 열어 주세요.</p>'}}
+async function syncAuth(make){const e=($('syE')||{}).value||'',pw=($('syP')||{}).value||'';if(SY.busy)return;SY.busy=true;syMsg(make?'계정을 만드는 중…':'로그인 중…');
+  try{if(make)await SY.au.createUserWithEmailAndPassword(SY.auth,e.trim(),pw);else await SY.au.signInWithEmailAndPassword(SY.auth,e.trim(),pw)}
+  catch(err){syMsg(SYERR[err.code]||'로그인하지 못했어요. 다시 해 주세요.',true)}SY.busy=false}
+function kidLocal(id){try{return JSON.parse(localStorage.getItem(kkey(id))||'null')}catch(e){return null}}
+async function syncPull(){if(!SY.user||!SY.db)return;const {doc,getDoc,setDoc,collection,getDocs}=SY.fs,uid=SY.user.uid,root=`families/${uid}`;
+  try{const first=localStorage.getItem('miyo-synced')!==uid;
+    const fam=await getDoc(doc(SY.db,root)),rp=fam.exists()?(fam.data().profiles||[]):[];
+    if(first&&rp.length){PF.list=rp.map(x=>({...x}));if(!PF.list.some(k=>k.id===PF.cur))PF.cur=PF.list[0].id}
+    else for(const p of rp){const l=PF.list.find(x=>x.id===p.id);if(!l)PF.list.push({...p});else if((p.nt||0)>(l.nt||0))Object.assign(l,p)}
+    savePF();
+    const snap=await getDocs(collection(SY.db,root+'/kids')),rem={};snap.forEach(d=>rem[d.id]=d.data());
+    let curChanged=false;
+    for(const p of PF.list){const r=rem[p.id],l=kidLocal(p.id),lt=(l&&l._t)||0;
+      if(r&&r.s&&(first||r.t>lt)){localStorage.setItem(kkey(p.id),r.s);if(p.id===PF.cur)curChanged=true}
+      else if(l&&(!r||lt>r.t))await setDoc(doc(SY.db,root+'/kids/'+p.id),{s:JSON.stringify(l),t:lt})}
+    await setDoc(doc(SY.db,root),{profiles:PF.list,t:Date.now()});
+    localStorage.setItem('miyo-synced',uid);
+    if(curChanged){location.reload();return}
+    renderKid();syMsg('폰·패드 진도를 맞췄어요.')}
+  catch(e){syMsg('진도를 맞추지 못했어요. 인터넷을 확인해 주세요.',true)}}
+function syncSoon(){if(!SY.user||!SY.db)return;clearTimeout(SY.t);SY.t=setTimeout(()=>{const {doc,setDoc}=SY.fs;
+  setDoc(doc(SY.db,`families/${SY.user.uid}/kids/${PF.cur}`),{s:JSON.stringify(S),t:S._t||Date.now()}).catch(()=>{})},2500)}
+function syncProfiles(){if(!SY.user||!SY.db)return;const {doc,setDoc}=SY.fs;setDoc(doc(SY.db,`families/${SY.user.uid}`),{profiles:PF.list,t:Date.now()}).catch(()=>{})}
+$('syncBox').addEventListener('click',e=>{const id=e.target.id;
+  if(id==='syIn')syncAuth(false);else if(id==='syUp')syncAuth(true);else if(id==='syNow'){syMsg('맞추는 중…');syncPull()}
+  else if(id==='syOut'){SY.au.signOut(SY.auth);syMsg('로그아웃했어요. 진도는 이 기기에 남아 있어요.')}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY.user&&!$('home').hidden)syncPull()});
+renderSync();syncInit();
 $('parent').addEventListener('click',e=>{if(e.target===$('parent'))$('parent').hidden=true});
 $('setRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.set.rate=+b.dataset.v;save();renderHome();say(['Hello!'])});
 let armT=null;
