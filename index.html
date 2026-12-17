@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay4">
+<meta charset="utf-8"><meta name="miyo-build" content="12.17-clay5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -660,7 +660,7 @@ html.land #home .xb{min-height:clamp(60px,calc(9*var(--vh)),96px)}
 html.land #spage:not([hidden]){min-height:calc(calc(100*var(--vh)) - 150px);align-content:center}
 html.land #spage>.scene{max-height:none;width:100%}
 html.land #game>.card{width:min(calc(38*var(--vw)),calc(calc(100*var(--vh)) - 170px),400px)}
-#home>#buildTag{position:absolute;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 6px);font:700 11px/1 "Andika",sans-serif;color:var(--soft);opacity:.6;pointer-events:none;z-index:2}
+#home>#buildTag{position:absolute;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 8px);font:700 13px/1 "Andika",sans-serif;color:var(--soft);opacity:.85;pointer-events:none;z-index:2}
 /* v12.17-e: full-bleed, no empty bands */
 html.land .screen{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
 html.land #home{height:calc(100*var(--vh));min-height:0;max-width:none;grid-template-rows:auto auto minmax(0,1.9fr) minmax(0,1.25fr) minmax(0,1fr);align-content:stretch;align-items:stretch;row-gap:clamp(10px,calc(1.8*var(--vh)),18px);column-gap:clamp(18px,calc(3*var(--vw)),40px)}
@@ -938,7 +938,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
 </defs></svg>
 
 <main id="home" class="screen">
-  <div id="buildTag" aria-hidden="true">v12.17-h</div>
+  <div id="buildTag">버전 v12.17-clay5</div>
   <div id="spk"></div>
   <div class="top">
     <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button></div>
@@ -1003,6 +1003,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <div class="row"><span>화면</span><div class="seg" id="setTheme"><button data-v="0">밝게</button><button data-v="1">어둡게</button></div></div>
     <div class="row"><span>효과음</span><div class="seg" id="setSfx"><button data-v="1">켜기</button><button data-v="0">끄기</button></div></div>
     <div class="row"><span>스티커와 보석 처음부터</span><button class="reset" id="reset">초기화</button></div>
+    <div class="row"><span>앱 버전</span><b id="appVer">v12.17-clay5</b></div>
 </div></div>
 
 <section id="game" class="screen" hidden>
@@ -2297,6 +2298,8 @@ if(hot&&hot.ready)try{hot.ready(d=>{if(d&&d.v){S={...S,...d};renderHome()}})}cat
 </script>
 <script>
 (function(){
+  var bv=(document.querySelector('meta[name=miyo-build]')||{}).content||'';
+  if(bv){var bt=document.getElementById('buildTag');if(bt)bt.textContent='버전 v'+bv;var av=document.getElementById('appVer');if(av)av.textContent='v'+bv}
   var top=true;try{top=window.top===window.self}catch(e){top=false}
   if(location.protocol==='https:'){addEventListener('load',function(){
     var mine=(document.querySelector('meta[name=miyo-build]')||{}).content||'';
