@@ -1,6 +1,6 @@
 // 미요 공주 offline cache. Bump VERSION whenever any file changes.
-const VERSION = 'miyo-2026-12-18-clay17';
-const CORE = ['./', './index.html', './manifest.webmanifest',
+const VERSION = 'miyo-2026-12-18-clay18';
+const CORE = ['./', './index.html', './manifest.webmanifest', './voice.js?v=clay18',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/favicon-32.png'];
 const FONT_CACHE = 'miyo-fonts';
