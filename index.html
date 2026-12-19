@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="miyo-build" content="12.18-clay21">
+<meta charset="utf-8"><meta name="miyo-build" content="12.18-clay22">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>미요 공주의 소리 보석</title>
 <meta name="claude:search" content="A phonics game for young children learning to read and spell short-vowel English words like cat, hen, pig, dog and bug. A lilac kitten princess wears a crown whose five jewels are the vowels a, e, i, o and u; children hear the middle sound, blend letters into a word, and spell words with letter tiles, earning stickers. Pastel pink, phone-friendly, spoken audio. Like a CVC word family or phonics flashcard app.">
@@ -910,7 +910,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
 .tilerow{gap:8px}
 .tilerow .gem,.tilerow .tile{--t:clamp(52px,calc(13.5*var(--vw)),72px)}
 </style>
-<script src="voice.js?v=clay21" async></script>
+<script src="voice.js?v=clay22" async></script>
 </head>
 <body>
 <svg id="artdefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
@@ -963,7 +963,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
 </defs></svg>
 
 <main id="home" class="screen">
-  <div id="buildTag">버전 v12.18-clay21</div>
+  <div id="buildTag">버전 v12.18-clay22</div>
   <div id="spk"></div>
   <div class="top">
     <div class="tl"><button class="spill candy" id="toCloset2" aria-label="별, 미요 옷장 열기"><svg class="starsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z"/></svg><span class="scount">0</span></button><button class="pill candy" id="toBook" aria-label="스티커북 열기"><span class="sticker" id="bookIco"></span><span id="count">0</span></button><button class="kidchip candy" id="kidChip" aria-label="공부할 아이 바꾸기"><i id="kidDot"></i><span id="kidLabel">아이 1</span></button></div>
@@ -1038,7 +1038,7 @@ html.land .pawrow,html.land .tilerow{gap:9px}
     <div class="sync" id="syncBox"></div>
     <div class="row"><span>스티커와 보석 처음부터</span><button class="reset" id="reset">초기화</button></div>
     <p class="credit" style="font-size:12px;line-height:1.5;opacity:.75;margin:10px 4px 4px">a~z 글자 소리: Wikimedia Commons 녹음을 다듬어 사용했어요. Peter Isotalo, Denelson83, Terfili, Joni, Erutuon 녹음은 CC BY-SA 3.0, Octane 녹음은 퍼블릭 도메인, Nixinova 녹음은 CC0예요. x와 q 소리는 이 녹음들을 이어 붙여 만들었어요. 자세한 출처는 저장소의 SOUNDS.md에 있어요.</p>
-    <div class="row"><span>앱 버전</span><b id="appVer">v12.18-clay21</b></div>
+    <div class="row"><span>앱 버전</span><b id="appVer">v12.18-clay22</b></div>
 </div></div>
 
 <section id="game" class="screen" hidden>
@@ -1458,9 +1458,12 @@ const CLIP={"a":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2
 const BUF={};let ac=null,curSrc=null;
 function actx(){try{if(ac&&ac.state==='closed')ac=null;ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running'&&ac.resume)ac.resume().catch(()=>{});return ac}catch(e){return null}}
 /* iPhone: play through the media channel (works with the silent switch on), and keep an HTML audio player unlocked as a backup */
-const SIL='data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';let HEL=null,helOk=false,needFresh=false;
-function sess(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
+const SIL='data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';let HEL=null,helOk=false,needFresh=false,micFresh=false;
+function sess(t,force){try{const A=navigator.audioSession;if(!A)return;if(force&&A.type===t)A.type='auto';if(A.type!==t)A.type=t}catch(e){}}
+/* after the mic, WebKit leaves the audio engine on the recording route (often silent): play through HTML audio until the next tap, then build a fresh engine */
+function afterMic(){micFresh=true;setTimeout(()=>sess('playback',true),60)}
 function primeAudio(){if(!VC.rec)sess('playback');
+  if(micFresh&&!VC.rec){sess('playback',true);if(ac){try{ac.close()}catch(e){}}ac=null;warmSrc=null;micFresh=false;needFresh=false}
   if(needFresh&&ac&&ac.state!=='running'){try{ac.close()}catch(e){}ac=null;warmSrc=null}needFresh=false;actx();
   if(!HEL){HEL=new Audio();HEL.preload='auto';HEL.setAttribute('playsinline','');HEL.setAttribute('x-webkit-airplay','deny')}
   if(!helOk){try{HEL.src=SIL;HEL.volume=1;const pr=HEL.play();if(pr&&pr.then)pr.then(()=>{helOk=true},()=>{});else helOk=true}catch(e){}}}
@@ -1481,6 +1484,7 @@ let warmSrc=null;function keepWarm(a){if(warmSrc||!a)return;try{const b=a.create
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&warmSrc){try{warmSrc.stop()}catch(e){}warmSrc=null}});
 function stopClip(){if(curSrc){try{curSrc.onended=null;curSrc.stop()}catch(e){}curSrc=null}if(HEL&&helOk&&!HEL.paused){try{HEL.onended=HEL.onerror=null;HEL.pause()}catch(e){}}}
 function playClip(k,done){if(window.__spoken)window.__spoken.push('/'+k+'/');
+  if(micFresh&&HEL){htmlPlay(k,done);return}
   const a=actx();if(!a){htmlPlay(k,done);return}
   const go=buf=>{if(!buf){htmlPlay(k,done);return}stopClip();const src=a.createBufferSource(),g=a.createGain();g.gain.value=1;src.buffer=buf;src.connect(g).connect(a.destination);keepWarm(a);
     let ended=false;const fin=()=>{if(ended)return;ended=true;if(curSrc===src)curSrc=null;done()};src.onended=fin;curSrc=src;
@@ -2237,8 +2241,8 @@ function myvBtn(w){return `<button class="myv candy" data-myv="${esc(w)}" aria-l
 function decodeBlob(blob){const a=actx();return blob.arrayBuffer().then(ab=>new Promise((res,rej)=>{try{const r=a.decodeAudioData(ab,res,rej);if(r&&r.then)r.then(res,rej)}catch(e){rej(e)}}))}
 function playMine(w,done){const blob=VC.mine[w];if(!blob){if(done)done();return}
   stopTalk();const my=tok,fin=()=>{if(my===tok&&done)done()};const a=actx();
-  const viaEl=()=>{const url=URL.createObjectURL(blob),au=new Audio(url);au.onended=()=>{URL.revokeObjectURL(url);fin()};au.onerror=()=>{URL.revokeObjectURL(url);fin()};au.play().catch(fin)};
-  if(!a){viaEl();return}
+  const viaEl=()=>{const au=HEL||new Audio();let ok=false,t9=null;const end=()=>{if(ok)return;ok=true;clearTimeout(t9);au.onended=au.onerror=au.onloadedmetadata=null;fin()};t9=setTimeout(end,7000);const fr=new FileReader();fr.onerror=end;fr.onload=()=>{if(ok)return;try{au.pause()}catch(e){}au.onended=end;au.onerror=end;au.onloadedmetadata=()=>{if(isFinite(au.duration)&&!ok){clearTimeout(t9);t9=setTimeout(end,au.duration*1000+500)}};au.src=fr.result;try{const pr=au.play();if(pr&&pr.catch)pr.catch(end)}catch(e){end()}};fr.readAsDataURL(blob)};
+  if(!a||micFresh||a.state!=='running'){viaEl();return}
   decodeBlob(blob).then(buf=>{if(my!==tok)return;stopClip();const src=a.createBufferSource(),g=a.createGain(),c=a.createDynamicsCompressor();g.gain.value=2.4;src.buffer=buf;
     src.connect(g).connect(c).connect(a.destination);let ended=false;const end=()=>{if(ended)return;ended=true;if(curSrc===src)curSrc=null;fin()};src.onended=end;curSrc=src;src.start();setTimeout(end,buf.duration*1000+500)},viaEl)}
 function compare(w){const mini=document.querySelector('.screen:not([hidden]) .mini');if(mini)setFace(mini,'happy',2600);
@@ -2259,13 +2263,13 @@ function vScore(kind){document.querySelectorAll('.vpop').forEach(x=>x.remove());
   const el=document.body.lastElementChild;setTimeout(()=>el.remove(),2300);
   if(kind==='perfect'){SFX.fanfare();burst(24);addStars(1)}else if(kind==='again')SFX.aww();else SFX.sparkle();
   const mini=document.querySelector('.screen:not([hidden]) .mini');if(mini)setFace(mini,kind==='again'?'sad':'happy',1800)}
-function quiet(){return !(sayOn&&sayOn===tok)&&!live&&!curSrc&&!(hasTTS&&(speechSynthesis.speaking||speechSynthesis.pending))}
+function quiet(){return !(sayOn&&sayOn===tok)&&!live&&!curSrc&&!(HEL&&!HEL.paused&&HEL.src!==SIL)&&!(hasTTS&&(speechSynthesis.speaking||speechSynthesis.pending))}
 function autoMic(btn){if(!btn||!VC.ok||S.set.autov===0)return;const t0=Date.now();
   const wait=()=>{if(!document.body.contains(btn)||VC.rec)return;if(!quiet()&&Date.now()-t0<9000){setTimeout(wait,200);return}
     say(['Your turn!'],()=>setTimeout(()=>{if(document.body.contains(btn)&&!VC.rec)micGo(btn)},250))};
   setTimeout(wait,300)}
 function micGo(btn){if(VC.rec){micStop();return}
-  const w=btn.dataset.mic,max=+btn.dataset.max||2800;stopTalk();const a=actx();sess('play-and-record');
+  const w=btn.dataset.mic,max=+btn.dataset.max||2800;stopTalk();const a=actx();sess('auto');
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(stream=>{
     if(!document.body.contains(btn)){stream.getTracks().forEach(t=>t.stop());return}
     let mr;try{mr=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());toast('이 기기에서는 녹음을 할 수 없어요.');return}
@@ -2285,7 +2289,7 @@ function micGo(btn){if(VC.rec){micStop();return}
       sr.onend=()=>{srDone=true};sr.start()}catch(e){srDone=true}}
     const tm=setTimeout(micStop,max);
     mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-    mr.onstop=()=>{clearTimeout(tm);clearInterval(iv);stream.getTracks().forEach(t=>t.stop());setTimeout(()=>{sess('playback');if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},60);if(VC.ms){try{VC.ms.disconnect()}catch(e){}VC.ms=null}VC.rec=null;VC.stream=null;btn.classList.remove('rec');
+    mr.onstop=()=>{clearTimeout(tm);clearInterval(iv);stream.getTracks().forEach(t=>t.stop());afterMic();if(VC.ms){try{VC.ms.disconnect()}catch(e){}VC.ms=null}VC.rec=null;VC.stream=null;btn.classList.remove('rec');
       if(sr)try{sr.stop()}catch(e){}
       const blob=new Blob(chunks,{type:mr.mimeType||(chunks[0]&&chunks[0].type)||'audio/mp4'});if(!blob.size)return;
       const keys=Object.keys(VC.mine);if(keys.length>12)delete VC.mine[keys[0]];VC.mine[w]=blob;
@@ -2294,14 +2298,14 @@ function micGo(btn){if(VC.rec){micStop();return}
       if(!w){setTimeout(()=>compare(w),300);return}
       const noVoice=an&&st.voiced<180;
       const fin=()=>{const t1=Date.now();const go=()=>{if(!srDone&&Date.now()-t1<1500){setTimeout(go,150);return}
-          if(!document.body.contains(btn))return;const kind=an?judge(w,alts,st):(alts&&alts.length?judge(w,alts,{voiced:999,peak:1}):'good');
+          if(!document.body.contains(btn))return;if(micFresh)sess('playback',true);const kind=an?judge(w,alts,st):(alts&&alts.length?judge(w,alts,{voiced:999,peak:1}):'good');
           vScore(kind);const tries=(+btn.dataset.tries||0)+1;btn.dataset.tries=tries;
           if(kind==='again'){if(tries<2)setTimeout(()=>say(["Let's try again!",{wait:150},w],()=>setTimeout(()=>{if(document.body.contains(btn)&&!VC.rec)micGo(btn)},250)),900);else setTimeout(()=>say([w]),900)}
           else setTimeout(()=>say([VSC[kind][0]]),500)};go()};
       if(noVoice){fin();return}
       setTimeout(()=>playMine(w,()=>setTimeout(()=>say([w],fin),200)),250)};
     mr.start();
-  },()=>toast('마이크를 쓰려면 브라우저나 폰 설정에서 이 앱의 마이크를 허용해 주세요.'))}
+  },()=>{sess('playback');toast('마이크를 쓰려면 브라우저나 폰 설정에서 이 앱의 마이크를 허용해 주세요.')})}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-mic]');if(m){e.stopPropagation();e.preventDefault();m.dataset.tries=0;micGo(m);return}
   const p=e.target.closest('[data-myv]');if(p){e.stopPropagation();e.preventDefault();compare(p.dataset.myv)}},true);
 function voiceOff(){micStop();if(VC.stream){VC.stream.getTracks().forEach(t=>t.stop());VC.stream=null}}
